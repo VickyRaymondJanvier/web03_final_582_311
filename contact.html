@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Stardew Valley</title>
+    <link rel="icon" type="image/png" href="./src/assets/images/logo/favicon.png" />
+     <link rel="stylesheet" href="./src/style.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <header class="navbar header-sur-image absolute top-0 left-0 z-10 flex-wrap gap-2 bg-base-200 px-4 pb-12">
+      <div class="flex-1">
+        <button id="bouton-son" class="btn btn-sm btn-primary" type="button" aria-pressed="false">S'ambiancer <span class="icon-music"></span></button>
+      </div>
+      <!-- Menu au centre en dessoue logo sur mobile -->
+      <nav class="order-last w-full flex justify-center md:order-none md:w-auto">
+        <ul class="menu menu-horizontal gap-4">
+          <li><a href="./index.html">Accueil <span class="icon-house"></span></a></li>
+          <li><a href="./jeu.html">Le jeu <span class="icon-sprout"></span></a></li>
+          <li class="relative"><a href="./contact.html" class="menu-active" aria-current="page">Contact <span class="icon-mail"></span></a>
+            <!-- Feu en dessous page active : elle change avec thème -->
+            <div class="menu-title !p-0 absolute top-full left-1/2 -translate-x-1/2 mt-0.5">
+              <img src="./src/assets/animations/feu_jour.gif" alt="" class="feu-jour w-8 [image-rendering:pixelated]" />
+              <img src="./src/assets/animations/feu_nuit.gif" alt="" class="feu-nuit w-8 [image-rendering:pixelated]" />
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="flex-1 flex justify-end items-center gap-2">
+        <label class="flex items-center gap-2" title="Thème clair ou sombre">
+          <span class="icon-sun"></span>
+          <input type="checkbox" value="ferme-nuit" class="toggle theme-controller" aria-label="Thème sombre" />
+          <span class="icon-moon"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- La musique de la page -->
+    <audio id="musique" src="./src/assets/audio/ambiance_page_contact.mp3" loop preload="none"></audio>
+    <!-- Effets sonores -->
+    <audio id="son-clic" src="./src/assets/audio/clique_general.mp3"></audio>
+    <audio id="son-animation" src="./src/assets/audio/clique_animation.mp3"></audio>
+    <audio id="son-envoi" src="./src/assets/audio/formulaire_envoie.mp3"></audio>
+
+    <main class="flex-1">
+      <!-- Bannière : l'image derrière le menu -->
+      <section id="banniere" class="relative h-[60vh] min-h-96 grid items-end justify-items-center pb-8">
+        <img src="./src/assets/images/jeu/NightMarket.avif" alt="" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-black/40"></div>
+        <h1 id="titre-page" class="relative font-titre text-4xl md:text-6xl font-bold text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.8)] min-h-[1lh]"><span id="titre-tape">Contact</span></h1>
+      </section>
+      <!-- Le contenu passe on top de l'image quand on scroll -->
+      <div id="contenu" class="relative z-20 bg-base-100 border-t-8 border-neutral">
+      <!-- Le formulaire occupe toute la hauteur de l'écran -->
+      <section id="section-formulaire" class="min-h-dvh flex flex-col justify-center w-full max-w-3xl mx-auto p-6">
+        <h2 class="font-titre text-3xl font-bold text-center w-fit mx-auto border-b-4 border-[#8a4b12] pb-1 mb-10">Envoie-moi un message ou un commentaire!</h2>
+        <form id="formulaire" class="flex flex-col gap-4">
+          <label class="block">Nom
+            <input class="input input-lg w-full" type="text" name="nom" required />
+          </label>
+          <label class="block">Courriel
+            <input class="input input-lg w-full" type="email" name="courriel" required />
+          </label>
+          <label class="block">Message
+            <textarea class="textarea textarea-lg w-full" name="message" rows="8" required></textarea>
+          </label>
+          <button class="btn btn-primary btn-lg w-full" type="submit">Envoyer</button>
+        </form>
+        <div id="retour" class="alert mt-4 hidden" role="status"></div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="footer footer-center bg-base-200 p-6 relative">
+      <!-- Dino marche sur la bordure -->
+      <div class="absolute z-30 left-0 !justify-items-start bottom-[calc(100%+2px)] w-full overflow-hidden pointer-events-none">
+        <img id="rex" src="./src/assets/animations/rex.gif" alt="" class="w-16 [image-rendering:pixelated]" />
+      </div>
+      <p>Projet étudiant réalisé par Vicky Raymond-Janvier.<br />
+      Techniques d'intégration multimédia, Collège Montmorency.<br />
+      Non affilié aux titulaires des droits.</p>
+    </footer>
+  </body>
+</html>

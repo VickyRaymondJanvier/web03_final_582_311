@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le jeu | Stardew Valley</title>
+  <link rel="icon" type="image/png" href="./src/assets/images/logo/favicon.png" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="module" src="./src/main.js"></script>
+</head>
+
+<body class="flex flex-col min-h-screen">
+  <header class="navbar header-sur-image absolute top-0 left-0 z-10 flex-wrap gap-2 bg-base-200 px-4 pb-12">
+    <div class="flex-1">
+      <button id="bouton-son" class="btn btn-sm btn-primary" type="button" aria-pressed="false">S'ambiancer <span
+          class="icon-music"></span></button>
+    </div>
+    <!-- Menu au centre en dessoue logo sur mobile) -->
+    <nav class="order-last w-full flex justify-center md:order-none md:w-auto">
+      <ul class="menu menu-horizontal gap-4">
+        <li><a href="./index.html">Accueil <span class="icon-house"></span></a></li>
+        <li class="relative"><a href="./jeu.html" class="menu-active" aria-current="page">Le jeu <span
+              class="icon-sprout"></span></a>
+          <!-- Feu en dessoue page active : elle change avec le thème -->
+          <div class="menu-title !p-0 absolute top-full left-1/2 -translate-x-1/2 mt-0.5">
+            <img src="./src/assets/animations/feu_jour.gif" alt="" class="feu-jour w-8 [image-rendering:pixelated]" />
+            <img src="./src/assets/animations/feu_nuit.gif" alt="" class="feu-nuit w-8 [image-rendering:pixelated]" />
+          </div>
+        </li>
+        <li><a href="./contact.html">Contact <span class="icon-mail"></span></a></li>
+      </ul>
+    </nav>
+    <div class="flex-1 flex justify-end items-center gap-2">
+      <label class="flex items-center gap-2" title="Thème clair ou sombre">
+        <span class="icon-sun"></span>
+        <input type="checkbox" value="ferme-nuit" class="toggle theme-controller" aria-label="Thème sombre" />
+        <span class="icon-moon"></span>
+      </label>
+    </div>
+  </header>
+
+  <!-- La musique de la page -->
+  <audio id="musique" src="./src/assets/audio/ambiance_page_jeu.mp3" loop preload="none"></audio>
+  <!-- Effets sonores -->
+  <audio id="son-clic" src="./src/assets/audio/clique_general.mp3"></audio>
+  <audio id="son-animation" src="./src/assets/audio/clique_animation.mp3"></audio>
+
+  <main class="flex-1">
+    <!-- Bannière, l'image passe en arriere du menu -->
+    <section id="banniere" class="relative h-[60vh] min-h-96 grid items-end justify-items-center pb-8">
+      <img src="./src/assets/images/jeu/Multiplayer_Horses.avif" alt=""
+        class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <h1 id="titre-page"
+        class="relative font-titre text-4xl md:text-6xl font-bold text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.8)] min-h-[1lh]">
+        <span id="titre-tape">Le jeu</span></h1>
+    </section>
+    <!-- Le contenu passe en haut de l'image quand on scroll -->
+    <div id="contenu" class="relative z-20 bg-base-100 border-t-8 border-neutral">
+      <!-- Les deux vagues sur les côtés de la page -->
+      <svg class="absolute top-0 left-0 lg:left-4 h-full w-4 lg:w-12 text-primary pointer-events-none"
+        viewBox="0 0 40 1600" preserveAspectRatio="none" aria-hidden="true">
+        <path class="sentier"
+          d="M20 0 C40 60 0 100 20 160 S40 260 20 300 S0 370 20 400 C40 430 0 500 20 560 S40 660 20 700 S0 770 20 800 C40 830 0 900 20 960 S40 1060 20 1100 S0 1170 20 1200 C40 1230 0 1300 20 1360 S40 1460 20 1500 S0 1570 20 1600"
+          fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+      </svg>
+      <svg class="absolute top-0 right-0 lg:right-4 h-full w-4 lg:w-12 text-primary pointer-events-none"
+        viewBox="0 0 40 1600" preserveAspectRatio="none" aria-hidden="true">
+        <path class="sentier"
+          d="M20 0 C40 60 0 100 20 160 S40 260 20 300 S0 370 20 400 C40 430 0 500 20 560 S40 660 20 700 S0 770 20 800 C40 830 0 900 20 960 S40 1060 20 1100 S0 1170 20 1200 C40 1230 0 1300 20 1360 S40 1460 20 1500 S0 1570 20 1600"
+          fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+      </svg>
+      <!-- L'histoire -->
+      <section class="max-w-3xl mx-auto p-6 pt-12 space-y-4 text-center">
+        <img src="./src/assets/animations/pieuvre.gif" alt="" class="w-16 mx-auto [image-rendering:pixelated]" />
+        <h2 class="font-titre text-3xl font-bold mb-4 text-center">L'histoire</h2>
+        <p>Épuisé par ton emploi de bureau chez Joja, tu ouvres enfin la lettre que ton grand-père t'avait laissée. Il
+          te lègue sa vieille ferme, près de Pélican Ville, dans la vallée de Stardew.</p>
+        <p>À ton arrivée, les champs sont envahis de roches et de mauvaises herbes. Avec quelques outils et un peu
+          d'argent, à toi de la remettre sur pied, une saison à la fois.</p>
+        <p>Le village aussi a besoin d'aide : le centre communautaire tombe en ruine et la compagnie Joja veut prendre
+          sa place. Vas-tu le restaurer avec les Junimos, de petits esprits de la forêt, ou acheter une carte de membre
+          Joja?</p>
+      </section>
+
+      <!-- Les personnages -->
+      <section class="max-w-4xl mx-auto p-6 pt-24">
+        <h2 class="font-titre text-3xl font-bold text-center w-fit mx-auto border-b-4 border-[#8a4b12] pb-1">Les
+          personnages</h2>
+        <h3 class="font-titre text-xl font-bold text-center mt-6 mb-3">Personnages épousables</h3>
+        <ul class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/alex.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Alex</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/elliot.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Elliott</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/harvey.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Harvey</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/sam.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Sam</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/sebastian.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Sebastian</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/shane.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Shane</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/abigail.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Abigail</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/emily.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Emily</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/haley.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Haley</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/leah.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Leah</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/maru.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Maru</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/penny.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Penny</p>
+          </li>
+        </ul>
+        <h3 class="font-titre text-xl font-bold text-center mt-6 mb-3">Personnages non épousables</h3>
+        <ul class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/caroline.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Caroline</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/clint.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Clint</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/demetrius.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Demetrius</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/dwarf.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Le Nain</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/evelyn.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Evelyn</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/george.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">George</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/gus.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Gus</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/jas.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Jas</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/jodi.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Jodi</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/kent.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Kent</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/krobus.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Krobus</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/leo.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Leo</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/lewis.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Lewis</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/linus.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Linus</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/marnie.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Marnie</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/pam.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Pam</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/pierre.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Pierre</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/robin.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Robin</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/sandy.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Sandy</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/vincent.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Vincent</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/willy.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Willy</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/wizard.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Le Sorcier</p>
+          </li>
+        </ul>
+        <h3 class="font-titre text-xl font-bold text-center mt-6 mb-3">Autres personnages</h3>
+        <ul class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/birdie.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Birdie</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/bouncer.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Le Videur</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/fizz.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Fizz</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/gil.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Gil</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/governor.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Le Gouverneur</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/grandpa.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Grand-père</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/gunther.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Gunther</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/henchman_portrait_1.avif" alt="" width="130" height="130"
+              loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">L’Homme de main</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/marlon.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Marlon</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/morris.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Morris</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/mr._qi.avif" alt="" width="130" height="130" loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Mr. Qi</p>
+          </li>
+          <li
+            class="carte card bg-base-200 items-center p-2 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]">
+            <img src="./src/assets/images/jeu/personnages/professor_snail.avif" alt="" width="130" height="130"
+              loading="lazy"
+              class="w-full max-w-28 aspect-square object-contain object-bottom [image-rendering:pixelated]" />
+            <p class="font-titre text-center">Professeur Snail</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Zones -->
+      <h2 class="font-titre text-3xl font-bold pt-24 text-center w-fit mx-auto border-b-4 border-[#8a4b12] pb-1">Les
+        zones</h2>
+      <section id="parcours" class="overflow-hidden max-w-3xl mx-auto p-6">
+        <ol class="flex flex-col gap-24 text-center">
+          <li>
+            <div class="zone">
+              <h3 class="font-titre text-2xl font-bold">Les fermes</h3>
+            </div>
+            <!-- Les cartes les unes à côté des autres, avec le nom en dessous -->
+            <ul id="fermes" class="galerie grid grid-cols-2 sm:grid-cols-4 gap-3 my-2">
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_1.avif"
+                    alt="Ferme classique" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme classique</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_2.avif"
+                    alt="Ferme de la rivière" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme de la rivière</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_3.avif"
+                    alt="Ferme de la forêt" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme de la forêt</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_4.avif"
+                    alt="Ferme des collines" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme des collines</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_5.avif"
+                    alt="Ferme sauvage" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme sauvage</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_6.avif"
+                    alt="Ferme des quatre coins" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme des quatre coins</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_7.avif"
+                    alt="Ferme de la plage" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme de la plage</p>
+              </li>
+              <li>
+                <a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ferme_8.avif"
+                    alt="Ferme des prairies" loading="lazy" class="w-full rounded-box" /></a>
+                <p class="font-titre">Ferme des prairies</p>
+              </li>
+            </ul>
+            <p class="mt-10">Dépend de celle que tu choisis au départ. C’est là que tu deviens capitaliste.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">Arrêt de bus</h3>
+            <img src="./src/assets/images/jeu/zones/bus.avif" alt="L’arrêt de bus" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>Une fois réparé, l’autobus t’emmène dans le désert.</p>
+          </li>
+          <li>
+            <div class="zone">
+              <h3 class="font-titre text-2xl font-bold">Pélican Ville</h3>
+            </div>
+            <ul
+              class="galerie grid grid-cols-2 sm:grid-cols-3 items-start gap-3 my-2 sm:[&>li:nth-child(3)]:row-span-2">
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ville_1.avif"
+                    alt="Pélican Ville, image 1" loading="lazy" class="w-full rounded-box" /></a></li>
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ville_2.avif"
+                    alt="Pélican Ville, image 2" loading="lazy" class="w-full rounded-box" /></a></li>
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ville_3.avif"
+                    alt="Pélican Ville, image 3" loading="lazy" class="w-full rounded-box" /></a></li>
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ville_4.avif"
+                    alt="Pélican Ville, image 4" loading="lazy" class="w-full rounded-box" /></a></li>
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/ville_5.avif"
+                    alt="Pélican Ville, image 5" loading="lazy" class="w-full rounded-box" /></a></li>
+            </ul>
+            <p class="mt-10">Se faire des amis (ou plus) et se sentir moins seul.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">Forêt secrète</h3>
+            <img src="./src/assets/images/jeu/zones/foret.avif" alt="La forêt secrète" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>Une forêt cachée… avec beaucoup de bois dur.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">La mine</h3>
+            <img src="./src/assets/images/jeu/zones/mine.avif" alt="La mine" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>Miner des ressources et combattre des monstres.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">La carrière</h3>
+            <ul class="galerie grid grid-cols-2 items-center gap-3 w-full max-w-xl mx-auto my-2">
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/carriere_1.avif"
+                    alt="La carrière, image 1" loading="lazy"
+                    class="w-full aspect-square object-cover rounded-box" /></a></li>
+              <li><a class="photo cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/zones/carriere_2.avif"
+                    alt="La carrière, image 2" loading="lazy"
+                    class="w-full aspect-square object-cover rounded-box" /></a></li>
+            </ul>
+            <p>Miner, mais de façon paresseuse.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">Les égouts</h3>
+            <img src="./src/assets/images/jeu/zones/egout.avif" alt="Les égouts" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>Krobus y est :) À débloquer.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">Marais de la sorcière</h3>
+            <img src="./src/assets/images/jeu/zones/marais.avif" alt="Le marais de la sorcière" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>La hutte de la sorcière.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">Désert de Calico</h3>
+            <img src="./src/assets/images/jeu/zones/desert_calico.avif" alt="Le désert de Calico" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>Un désert. Il y a aussi une autre mine et un festival incroyable.</p>
+          </li>
+          <li class="zone">
+            <h3 class="font-titre text-2xl font-bold">Île Gingembre</h3>
+            <img src="./src/assets/images/jeu/zones/ile_gimgembre.avif" alt="L’île Gingembre" loading="lazy"
+              class="w-full max-w-xl mx-auto rounded-box my-2" />
+            <p>Une île tropicale, là où il y a Leo.</p>
+          </li>
+        </ol>
+        <p class="font-titre text-3xl font-bold text-center mt-24">Et plus…</p>
+      </section>
+
+      <!-- Les saisons, carrousel daisyUI + PhotoSwipe -->
+      <section class="max-w-3xl mx-auto p-6 pt-24">
+        <h2 class="font-titre text-3xl font-bold mb-4 text-center w-fit mx-auto border-b-4 border-[#8a4b12] pb-1">Les
+          saisons</h2>
+        <!-- Flèches sur les côtés et repeat -->
+        <div class="relative">
+          <div id="saisons" class="galerie carousel w-full gap-4">
+            <figure class="carousel-item w-full flex-col">
+              <a class="photo w-full cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/saisons/printemps.avif"
+                  alt="Printemps" loading="lazy" class="w-full aspect-video object-cover rounded-box" /></a>
+              <figcaption class="text-center py-2">
+                <h3 class="font-titre text-2xl font-bold">Printemps</h3>
+                <p>Fête des œufs · Danse des fleurs</p>
+              </figcaption>
+            </figure>
+            <figure class="carousel-item w-full flex-col">
+              <a class="photo w-full cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/saisons/ete.avif"
+                  alt="Été" loading="lazy" class="w-full aspect-video object-cover rounded-box" /></a>
+              <figcaption class="text-center py-2">
+                <h3 class="font-titre text-2xl font-bold">Été</h3>
+                <p>Luau · Danse des méduses lunaires</p>
+              </figcaption>
+            </figure>
+            <figure class="carousel-item w-full flex-col">
+              <a class="photo w-full cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/saisons/automne.avif"
+                  alt="Automne" loading="lazy" class="w-full aspect-video object-cover rounded-box" /></a>
+              <figcaption class="text-center py-2">
+                <h3 class="font-titre text-2xl font-bold">Automne</h3>
+                <p>Foire de la vallée · La veille des esprits</p>
+              </figcaption>
+            </figure>
+            <figure class="carousel-item w-full flex-col">
+              <a class="photo w-full cursor-zoom-in" href="#"><img src="./src/assets/images/jeu/saisons/hiver.avif"
+                  alt="Hiver" loading="lazy" class="w-full aspect-video object-cover rounded-box" /></a>
+              <figcaption class="text-center py-2">
+                <h3 class="font-titre text-2xl font-bold">Hiver</h3>
+                <p>Fête de la glace · Marché de nuit · Fête de l’Étoile d’hiver</p>
+              </figcaption>
+            </figure>
+          </div>
+          <button class="btn btn-circle btn-primary text-2xl absolute top-[calc(50%-3rem)] left-1" type="button"
+            data-carrousel="saisons" data-sens="-1" aria-label="Saison précédente">‹</button>
+          <button class="btn btn-circle btn-primary text-2xl absolute top-[calc(50%-3rem)] right-1" type="button"
+            data-carrousel="saisons" data-sens="1" aria-label="Saison suivante">›</button>
+        </div>
+      </section>
+
+      <!-- Contrôles -->
+      <section class="max-w-3xl mx-auto p-6 pt-24 pb-24">
+        <h2 class="font-titre text-3xl font-bold mb-4 text-center w-fit mx-auto border-b-4 border-[#8a4b12] pb-1">
+          Contrôles (PC)</h2>
+        <ul class="flex flex-col items-center gap-3">
+          <li>Se déplacer : <kbd class="kbd">W</kbd> <kbd class="kbd">A</kbd> <kbd class="kbd">S</kbd> <kbd
+              class="kbd">D</kbd></li>
+          <li>Utiliser l'outil : <kbd class="kbd">Clic gauche</kbd></li>
+          <li>Interagir : <kbd class="kbd">Clic droit</kbd></li>
+          <li>Inventaire et menu : <kbd class="kbd">E</kbd></li>
+          <li>Carte : <kbd class="kbd">M</kbd></li>
+          <li>Journal de quêtes : <kbd class="kbd">F</kbd></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer footer-center bg-base-200 p-6 relative">
+    <!-- Dino marche sur la bordure -->
+    <div
+      class="absolute z-30 left-0 !justify-items-start bottom-[calc(100%+2px)] w-full overflow-hidden pointer-events-none">
+      <img id="rex" src="./src/assets/animations/rex.gif" alt="" class="w-16 [image-rendering:pixelated]" />
+    </div>
+    <p>Projet étudiant réalisé par Vicky Raymond-Janvier.<br />
+      Techniques d'intégration multimédia, Collège Montmorency.<br />
+      Non affilié aux titulaires des droits.</p>
+  </footer>
+</body>
+
+</html>

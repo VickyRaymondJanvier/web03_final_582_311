@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "@fontsource/pixelify-sans/400.css";
+@import "@fontsource/pixelify-sans/700.css";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/700.css";
+@import "lucide-static/font/lucide.css";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Thème jour*/
+@plugin "daisyui/theme" {
+  name: "ferme-jour";
+  default: true;
+  color-scheme: light;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --color-base-100: #fbd57a;
+  --color-base-200: #f2bd52;
+  --color-base-300: #dda059;
+  --color-base-content: #3a1d06;
+  --color-primary: #8fd450;
+  --color-primary-content: #102403;
+  --color-secondary: #c05600;
+  --color-secondary-content: #ffffff;
+  --color-accent: #b52121;
+  --color-accent-content: #fff0c2;
+  --color-neutral: #c05600;
+  --color-neutral-content: #ffffff;
+  --ombre-carte: rgba(90, 46, 12, 0.8);
+  --fond-pied: #f2bd52;
+  --texte-pied: #3a1d06;
+}
+
+/* Thème nuit*/
+@plugin "daisyui/theme" {
+  name: "ferme-nuit";
+  prefersdark: false;
+  color-scheme: dark;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --color-base-100: #151152;
+  --color-base-200: #0e0b3a;
+  --color-base-300: #26216e;
+  --color-base-content: #fff0c2;
+  --color-primary: #8fd450;
+  --color-primary-content: #102403;
+  --color-secondary: #0e0b3a;
+  --color-secondary-content: #fff0c2;
+  --color-accent: #dda059;
+  --color-accent-content: #3a1d06;
+  --color-neutral: #c05600;
+  --color-neutral-content: #ffffff;
+  --ombre-carte: rgba(170, 215, 255, 0.7);
+  --fond-pied: #0e0b3a;
+  --texte-pied: #fff0c2;
+}
+
+@theme {
+  --font-sans: "Nunito", sans-serif;
+  --font-titre: "Pixelify Sans", sans-serif;
+}
+
+/* Header et footer */
+.navbar, .footer {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-content);
+}
+
+/* Switch */
+.navbar .toggle {
+  color: var(--color-secondary-content);
+}
+
+/* Accueil, header sur l'image */
+.navbar.header-sur-image {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+/* Boutons top contours blanc */
+.navbar .menu-active {
+  outline: 2px solid var(--color-neutral-content);
+}
+
+/* Fix blanc steam */
+iframe {
+  color-scheme: normal;
+}
+
+/* Boutons sans bordure, avec la même ombre au hover que les cartes */
+.btn {
+  border: none;
+}
+
+.btn:hover {
+  box-shadow: 0 5px 14px var(--ombre-carte);
+}
+
+
+/* Bordure au-dessus du footer */
+.footer {
+  border-top: 8px solid var(--color-neutral);
+}
+
+/* Feu nuit */
+.feu-nuit {
+  display: none;
+}
+
+:root:has(.theme-controller:checked) .feu-jour {
+  display: none;
+}
+
+:root:has(.theme-controller:checked) .feu-nuit {
+  display: block;
+}
+
+/* Feu, intensité */
+.feu-jour {
+  filter: drop-shadow(0 0 4px rgba(255, 224, 90, 0.9));
+}
+
+.feu-nuit {
+  filter: drop-shadow(0 0 6px #ff9a2e) drop-shadow(0 0 16px #ff5a14);
+}
+
+/* Footer, jour et nuit */
+.footer {
+  background-color: var(--fond-pied);
+  color: var(--texte-pied);
+}
+
+/* Curseur Feu incroyable, cache souris, sauf dans texte */
+html.curseur-feu,
+html.curseur-feu * {
+  cursor: none !important;
+}
+
+html.curseur-feu input:not([type="checkbox"]),
+html.curseur-feu textarea {
+  cursor: text !important;
+}
+
+/* Barre de défilement / scroll bar */
+/* Désactive la couleur de daisyUI, sinon Chrome ignore */
+:root {
+  scrollbar-color: auto;
+}
+
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-base-200);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral);
+  border-radius: 8px;
+  border: 3px solid var(--color-base-200); /* espace autour du curseur */
+}
+
+/* Firefox connaît pas ::-webkit-scrollbar : donne seulement les couleurs */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--color-neutral) var(--color-base-200);
+  }
+}

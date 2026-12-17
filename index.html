@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accueil | Stardew Valley</title>
+    <link rel="icon" type="image/png" href="./src/assets/images/logo/favicon.png" />
+     <link rel="stylesheet" href="./src/style.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body class="grid grid-rows-[1fr_auto] min-h-screen">
+    <header class="navbar header-sur-image absolute top-0 left-0 z-10 flex-wrap gap-2 bg-base-200 px-4 pb-12">
+      <div class="flex-1">
+        <button id="bouton-son" class="btn btn-sm btn-primary" type="button" aria-pressed="false">S'ambiancer <span class="icon-music"></span></button>
+      </div>
+      <!-- Menu au centre en dessoue logo sur mobile) -->
+      <nav class="order-last w-full flex justify-center md:order-none md:w-auto">
+        <ul class="menu menu-horizontal gap-4">
+          <li class="relative"><a href="./index.html" class="menu-active" aria-current="page">Accueil <span class="icon-house"></span></a>
+            <!-- Feu en dessoue page active : elle change avec le thème -->
+            <div class="menu-title !p-0 absolute top-full left-1/2 -translate-x-1/2 mt-0.5">
+              <img src="./src/assets/animations/feu_jour.gif" alt="" class="feu-jour w-8 [image-rendering:pixelated]" />
+              <img src="./src/assets/animations/feu_nuit.gif" alt="" class="feu-nuit w-8 [image-rendering:pixelated]" />
+            </div>
+          </li>
+          <li><a href="./jeu.html">Le jeu <span class="icon-sprout"></span></a></li>
+          <li><a href="./contact.html">Contact <span class="icon-mail"></span></a></li>
+        </ul>
+      </nav>
+      <div class="flex-1 flex justify-end items-center gap-2">
+        <label class="flex items-center gap-2" title="Thème clair ou sombre">
+          <span class="icon-sun"></span>
+          <input type="checkbox" value="ferme-nuit" class="toggle theme-controller" aria-label="Thème sombre" />
+          <span class="icon-moon"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- La musique de la page -->
+    <audio id="musique" src="./src/assets/audio/ambiance_page_accueil.mp3" loop preload="none"></audio>
+    <!-- Effets sonores -->
+    <audio id="son-clic" src="./src/assets/audio/clique_general.mp3"></audio>
+    <audio id="son-animation" src="./src/assets/audio/clique_animation.mp3"></audio>
+
+    <main>
+      <section id="hero" class="relative min-h-dvh grid items-end justify-items-center pt-40 pb-8 md:pt-24">
+        <img src="./src/assets/images/jeu/sdv_titleart.avif" alt="" class="absolute inset-0 size-full object-cover" />
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="relative text-center text-white p-4 flex flex-col items-center gap-4">
+          <h1 class="font-titre text-3xl md:text-5xl font-bold min-h-[2lh] md:min-h-[1lh]"><span id="accroche">Prêt à développer une nouvelle addiction?</span></h1>
+          <p id="sous-titre" class="max-w-xl">Prépare-toi à renverser l'économie de Pélican Ville en cultivant, pêchant et minant, tout en perdant toute notion du temps dans la vraie vie!</p>
+          <div id="zone-appel" class="flex flex-wrap justify-center gap-4">
+            <a id="appel" class="btn btn-primary btn-lg" href="./jeu.html">Découvrir le jeu</a>
+            <a class="btn btn-neutral btn-lg" href="https://www.stardewvalley.net/" target="_blank" rel="noopener">Site officiel</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section passe en haut de l'image quand scroll -->
+      <div id="contenu" class="relative z-20 bg-base-100 border-t-8 border-neutral">
+      <section id="lancement" class="max-w-4xl mx-auto p-6 pt-16 grid gap-4 md:grid-cols-2">
+        <div class="carte card bg-base-200 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]"><div class="card-body">
+          <h2 class="card-title font-titre">Date de sortie</h2>
+          <p>26 février 2016 (PC)</p>
+        </div></div>
+        <div class="carte card bg-base-200 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]"><div class="card-body">
+          <h2 class="card-title font-titre">Plateformes</h2>
+          <p>Windows, macOS, Linux, PlayStation, Xbox, Nintendo Switch, iOS, Android</p>
+        </div></div>
+        <div class="carte card bg-base-200 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]"><div class="card-body">
+          <h2 class="card-title font-titre">Créateur</h2>
+          <p>Eric Barone, alias ConcernedApe, a créé le jeu pratiquement seul.</p>
+        </div></div>
+        <div class="carte card bg-base-200 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]"><div class="card-body">
+          <h2 class="card-title font-titre">Genre</h2>
+          <p>Simulation de ferme et jeu de rôle, avec des graphismes en pixel art.</p>
+        </div></div>
+        <div class="carte card bg-base-200 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]"><div class="card-body">
+          <h2 class="card-title font-titre">Modes de jeu</h2>
+          <p>En solo, ou en coopération avec des amis.</p>
+        </div></div>
+        <div class="carte card bg-base-200 cursor-pointer transition-shadow duration-300 hover:shadow-[0_5px_14px_var(--ombre-carte)]"><div class="card-body">
+          <h2 class="card-title font-titre">Succès</h2>
+          <p>Plus de 41 millions d'exemplaires vendus à la fin de 2024.</p>
+        </div></div>
+        <iframe class="md:col-span-2 w-full h-48 mt-10" src="https://store.steampowered.com/widget/413150/" loading="lazy" title="Stardew Valley sur Steam"></iframe>
+        <!-- Logo de la compagnie -->
+        <div class="md:col-span-2 flex flex-col items-center gap-2 py-4">
+          <img src="./src/assets/images/logo/CA_logo_pixel_4x.avif" alt="Développé par ConcernedApe" loading="lazy" class="w-full max-w-sm" />
+        </div>
+      </section>
+      </div>
+      <!-- Easter egg Grub-->
+      <div id="zone-grubs" class="absolute top-0 left-0 w-full overflow-hidden pointer-events-none z-50">
+        <img id="grub" src="./src/assets/animations/grub.gif" alt="" class="hidden absolute top-0 left-0 w-12 pointer-events-none [image-rendering:pixelated]" />
+      </div>
+    </main>
+
+    <footer class="footer footer-center bg-base-200 p-6 relative">
+      <!-- Dino marche sur la bordure -->
+      <div class="absolute z-30 left-0 !justify-items-start bottom-[calc(100%+2px)] w-full overflow-hidden pointer-events-none">
+        <img id="rex" src="./src/assets/animations/rex.gif" alt="" class="w-16 [image-rendering:pixelated]" />
+      </div>
+      <p>Projet étudiant réalisé par Prénom Nom.<br />
+      Techniques d'intégration multimédia, Collège Montmorency.<br />
+      Non affilié aux titulaires des droits.</p>
+    </footer>
+  </body>
+</html>
